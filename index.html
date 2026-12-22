@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giuseppe Giuliani · Portfolio</title>
   <meta name="description" content="Portfolio di Giuseppe Giuliani: progetti Python, Django e blockchain.">
+  <meta property="og:title" content="Giuseppe Giuliani · Portfolio">
+  <meta property="og:description" content="Progetti Python, Django, Java, Unity e blockchain.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header>
-  <img id="profile" src="assets/img/foto_cv.png" alt="Foto di Giuseppe Giuliani">
+  <img id="profile" src="assets/img/foto_cv.webp" alt="Foto di Giuseppe Giuliani">
   <h1>Giuseppe Giuliani</h1>
 </header>
 <main>
@@ -27,23 +31,37 @@
     <h2>Progetti</h2>
     <div class="grid">
     <article class="card">
-      <img src="assets/img/immagine1.png" alt="" loading="lazy">
+      <img src="assets/img/immagine1.webp" alt="" loading="lazy">
       <h3>Bot di reportistica sulle criptovalute</h3>
       <p><a id="download1" class="button" href="assets/pdf/progettoreportistica.pdf">Presentazione (PDF)</a>
          <a href="https://github.com/GiuseppeGiuliani19/my-first-bot-about-crypto">Codice</a></p>
     </article>
     <article class="card">
-      <img src="assets/img/immagine2.png" alt="" loading="lazy">
+      <img src="assets/img/immagine2.webp" alt="" loading="lazy">
       <h3>Un blog con prova su blockchain</h3>
       <p><a id="download2" class="button" href="assets/pdf/progettoblog.pdf">Presentazione (PDF)</a>
          <a href="https://github.com/GiuseppeGiuliani19/first-blog">Codice</a></p>
     </article>
     <article class="card">
-      <img src="assets/img/immagin3.png" alt="" loading="lazy">
+      <img src="assets/img/immagin3.webp" alt="" loading="lazy">
       <h3>Micro-exchange di criptovalute</h3>
       <p><a id="download3" class="button" href="assets/pdf/progettoexchange.pdf">Presentazione (PDF)</a>
          <a href="https://github.com/GiuseppeGiuliani19/my-exchange-app">Codice</a></p>
     </article>
+    </div>
+  </section>
+  <section>
+    <h2>Altri progetti</h2>
+    <div class="grid">
+    <article class="card text"><h3>Dynamic Display System</h3><p>Pannello Spring Boot per gestire impianti pubblicitari a LED: palinsesti e report.</p><p><a href="https://github.com/GiuseppeGiuliani19/Dynamic-Display-System" aria-label="Codice di Dynamic Display System">Codice</a></p></article>
+    <article class="card text"><h3>Schermi e monitoraggio</h3><p>Servlet Java che mostrano i palinsesti e disegnano la mappa degli impianti.</p><p><a href="https://github.com/GiuseppeGiuliani19/JavaEE" aria-label="Codice di Schermi e monitoraggio">Codice</a></p></article>
+    <article class="card text"><h3>Robot pompiere</h3><p>Agente Unity con ML-Agents che cerca e spegne gli incendi evitando gli ostacoli.</p><p><a href="https://github.com/GiuseppeGiuliani19/Progetto-Robot-Pompiere" aria-label="Codice di Robot pompiere">Codice</a></p></article>
+    <article class="card text"><h3>Robot pompiere in Jason</h3><p>La stessa idea con agenti BDI: Alice spegne, Bob segnala i fuochi.</p><p><a href="https://github.com/GiuseppeGiuliani19/RobotpompiereJason" aria-label="Codice di Robot pompiere in Jason">Codice</a></p></article>
+    <article class="card text"><h3>Rilevatore di pedoni</h3><p>Riconoscimento di pedoni nelle immagini con HOG e SVM in OpenCV.</p><p><a href="https://github.com/GiuseppeGiuliani19/Pedestrian-detector" aria-label="Codice di Rilevatore di pedoni">Codice</a></p></article>
+    <article class="card text"><h3>Da video a 360° a vista</h3><p>Conversione da immagini equirettangolari a una vista prospettica navigabile.</p><p><a href="https://github.com/GiuseppeGiuliani19/-coordinate-transformation-from-equirectangular-to-spherical-space" aria-label="Codice di Da video a 360° a vista">Codice</a></p></article>
+    <article class="card text"><h3>Riconoscimento delle emozioni</h3><p>Classificazione delle emozioni nei testi con RoBERTa e PyTorch.</p><p><a href="https://github.com/GiuseppeGiuliani19/Emotion_Code" aria-label="Codice di Riconoscimento delle emozioni">Codice</a></p></article>
+    <article class="card text"><h3>Riconoscimento dell'ironia</h3><p>Classificazione dell'ironia nei testi con un modello Transformer.</p><p><a href="https://github.com/GiuseppeGiuliani19/Irony_code" aria-label="Codice di Riconoscimento dell'ironia">Codice</a></p></article>
+    <article class="card text"><h3>Gestionale bancario</h3><p>Applicazione desktop Java Swing con MySQL: depositi, prelievi e bonifici.</p><p><a href="https://github.com/GiuseppeGiuliani19/JavaProject" aria-label="Codice di Gestionale bancario">Codice</a></p></article>
     </div>
   </section>
   <section>
@@ -52,7 +70,7 @@
     <div class="grid">
     <article class="card text"><h3>Python</h3><p>Python è un linguaggio di programmazione di alto livello rispetto alla maggior parte degli altri linguaggi, orientato a oggetti, utilizzato nel campo dello sviluppo web e blockchain. Le caratteristiche più immediatamente riconoscibili di Python sono le variabili non tipizzate e l'uso dell'indentazione per la sintassi delle specifiche, al posto delle più comuni parentesi.</p></article>
     <article class="card text"><h3>Django</h3><p>Django è un web framework con licenza open source per lo sviluppo di applicazioni web, scritto in linguaggio Python, seguendo il paradigma "Model-Template-View". L'orientamento che ha Django nella gestione dei siti di notizie è evidente dal suo design, poiché fornisce un certo numero di funzionalità che facilitano lo sviluppo rapido di applicazioni per la gestione di contenuti Web.</p></article>
-    <article class="card text"><h3>Solidity (in studio)</h3><p>Solidity è un linguaggio di programmazione orientato agli oggetti per la scrittura di contratti intelligenti. Viene utilizzato per implementare contratti intelligenti su varie piattaforme blockchain, in particolare Ethereum. Sono state supportate variabili membro complesse per i contratti,inclusi mapping e strutture arbitrariamente gerarchiche.</p></article>
+    <article class="card text"><h3>Solidity (in studio)</h3><p>Solidity è un linguaggio di programmazione orientato agli oggetti per la scrittura di contratti intelligenti. Viene utilizzato per implementare contratti intelligenti su varie piattaforme blockchain, in particolare Ethereum. Sono state supportate variabili membro complesse per i contratti, inclusi mapping e strutture arbitrariamente gerarchiche.</p></article>
     </div>
   </section>
 </main>
