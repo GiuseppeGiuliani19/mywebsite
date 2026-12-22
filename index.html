@@ -1,163 +1,88 @@
-<!DOCTYPE html> <!-- SITO RESPONSIVE -->
-<html lang="en">
+<!doctype html>
+<html lang="it">
 <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script src="https://use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
-<!-- effetto speciale js -->
-<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
-<!-- scrolling fluido tramite js -->
-<link rel="stylesheet" href="js/script.js">
-<!-- collegamento con il documento css -->
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giuseppe Giuliani · Portfolio</title>
+  <meta name="description" content="Portfolio di Giuseppe Giuliani: progetti Python, Django e blockchain.">
+  <meta property="og:title" content="Giuseppe Giuliani · Portfolio">
+  <meta property="og:description" content="Progetti Python, Django, Java, Unity e blockchain.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<!-- foto immagine con descrizione-->
-<section class="banner_clearfix">
-  <div  class="banner_img"><img id="profile" src="assets/img/foto_cv.png" alt="immagineprofilo"
-    width="250px" data-aos="fade-up" ></div><!-- ho usato width 250px per riadattare l'immagine -->
-</section>
-<section class="banner_clearfix2">
-<h1>La mia storia in breve</h1>
-</section>
-<section class="banner_clearfix3">
-   <p>Appassionato di coding e del nuovo paradigma <strong>blockchain</strong>,
-      ho iniziato ad
-     unire le due cose e a farne della mia passione un lavoro.
-     Oltre a studiare coding,frequento il corso di ingegneria informatica
-     presso l'università di Palermo.Durante il periodo del liceo, ho scoperto
-   per caso la programmazione e ne sono rimasto molto affascinato,con molta
-   curiosità e tanta voglia di comprendere questo nuovo mondo ho deciso di
-   intraprendere uno studio da autodidatta
- imparando linguaggi come <strong>python</strong> insieme al suo framework
- <strong>Django</strong>,<strong>html</strong>
-e <strong>css</strong> con <strong>Bootstrap</strong> ed alcuni database Nosql
-come <strong>MongoDB</strong> e <strong>redis</strong>, molto utilizzati nel campo
-dello <strong>sviluppo web</strong> e <strong>blockchain</strong>.Sotto sono
-presenti delle presentazioni di progetti che ho realizzato con queste tecnologie.
-<br><br><strong>Buona visione!</strong></p>
-</div>
-</section>
-<!-- carte -->
-<section class="cards clearfix" data-aos="fade-up">
-  <div class="card" data-aos="fade-up">
-    <img  class="card_image" src="assets/img/immagine1.png"
-    width="350px" alt="imamgine coding">
-      <h3 class="title_card">costruzione di un bot di reportistica sul
-        mondo delle criptovalute</h3>
-      <br>
-      <div class="card_copy">
-      <a href="assets/pdf/progettoreportistica.pdf" class="btn-primary"
-      id="download1">Scarica</a>
-      </div>
-  </div>
-  <div class="card" data-aos="fade-up">
-    <img class="card_image" src="assets/img/immagine2.png"
-    width="350px" alt="imamgine coding">
-    <h3 class="title_card">costruzione di un blog di Giuseppe Giuliani</h3>
-    <br>
-      <div class="card_copy">
-        <br><br><br>
-      <a href="assets/pdf/progettoblog.pdf" class="btn-primary"
-      id="download2">Scarica</a>
-      </div>
-  </div>
-  <div class="card" data-aos="fade-up">
-    <img  class="card_image" src="assets/img/immagin3.png"
-    width="350px" alt="immagine coding">
-    <h3 class="title_card">costruzione di un micro-exchange di criptovalute</h3>
-      <div class="card_copy">
-        <br><br><br>
-      <a href="assets/pdf/progettoexchange.pdf" class="btn-primary"
-      id="download3">Scarica</a>
-    </div>
-  </div>
-</section>
-<!-- inizio sezione linguaggi -->
-<div class="container-fluid padding" data-aos="fade-up">
-<div class="row welcome text-center">
-  <div class="col-12">
-    <h1 class="display-4" id="title">Linguaggi &#127891</h1>
-  </div>
-  <hr>
-  <div class="col-12">
-     <p class="lead">Queste sono le tecnologie che ho usato per creare queste
-       applicazioni :</p>
-  </div>
-</div>
-</div>
-<!--rappresentazione linguaggi con descrizione -->
-<div class="container-fluid padding" data-aos="fade-up">
-<div class="row text-center padding">
-   <div class="col-xs-12 col-sm-6 col-md-4">
-       <i class="fab fa-python"></i>
-       <h3>Python</h3>
-       <p>Python è un linguaggio di programmazione di alto livello
-         rispetto alla maggior parte degli altri linguaggi, orientato a oggetti,
-         utilizzato nel campo dello sviluppo web e blockchain.
-       Le caratteristiche più immediatamente riconoscibili di Python sono
-       le variabili non tipizzate e l'uso dell'indentazione per la sintassi
-       delle specifiche, al posto delle più comuni parentesi.</p>
-   </div>
-   <div class="col-xs-12 col-sm-6 col-md-4">
-       <i class="fab fa-python"></i>
-       <h3>Django</h3>
-       <p>Django è un web framework con licenza open source
-         per lo sviluppo di applicazioni web, scritto in linguaggio Python,
-         seguendo il paradigma "Model-Template-View".
-       L'orientamento che ha Django nella gestione dei siti di notizie è
-       evidente dal suo design, poiché fornisce un certo numero di funzionalità
-       che facilitano lo sviluppo rapido di applicazioni per la gestione
-       di contenuti Web.</p>
-   </div>
-   <div class="col-sm-12  col-md-4">
-       <i class="fab fa-ethereum"></i>
-       <h3>Solidity (attualmente lo sto studiando)</h3>
-       <p>Solidity è un linguaggio di programmazione orientato agli oggetti per
-         la scrittura di contratti intelligenti.Viene utilizzato per implementare
-         contratti intelligenti su varie piattaforme blockchain,
-         in particolare Ethereum. Sono state supportate variabili membro
-         complesse per i contratti,inclusi mapping e strutture arbitrariamente
-         gerarchiche.</p>
-   </div>
-</div>
-  <hr class="my-4">
-</div>
-<!-- footer -->
-  <footer>
-  <div class="container-fluid padding" >
-    <div class="row text-center" >
-      <!-- con questa riga successiva decido disposizione dei paragrafi -->
-      <div class="col-md-6">
-        <hr class="light">
-        <h5>Link utili</h5>
-        <hr class="light">
-        <a class="links" href="https://www.linkedin.com/in/giuseppe-giuliani-b1a2871b1/">
-          <i class="fab fa-linkedin"></i></a>
-        <a class="links" href="https://github.com/GiuseppeGiuliani19">
-          <i class="fab fa-github"></i></a>
-</div>
-<!-- con questa riga successiva decido disposizione dei paragrafi -->
-    <div class="col-md-6" >
-      <hr class="light">
-      <h5>Contattami</h5>
-      <hr class="light">
-      <p><a id="email" href="mailto:ggiuseppeg@icloud.com">ggiuseppeg@icloud.com</a></p>
-    </div>
-  </div>
-</footer>
-<header class="header">
+<header>
+  <img id="profile" src="assets/img/foto_cv.webp" alt="Foto di Giuseppe Giuliani">
+  <h1>Giuseppe Giuliani</h1>
 </header>
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-  AOS.init({
-    offset: 100,//serve a capire il momento in cui appariranno le immagini durante lo scrolling
-  });
-</script>
-<script  src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<main>
+  <section class="intro">
+    <h2>La mia storia in breve</h2>
+    <p>Appassionato di coding e del nuovo paradigma <strong>blockchain</strong>, ho iniziato a unire le due cose
+    e a fare della mia passione un lavoro. Oltre a studiare coding, frequento il corso di ingegneria informatica
+    presso l'Università di Palermo. Durante il liceo ho scoperto per caso la programmazione e ne sono rimasto
+    molto affascinato: con curiosità e voglia di comprendere questo nuovo mondo ho deciso di studiare da
+    autodidatta linguaggi come <strong>Python</strong> con il framework <strong>Django</strong>,
+    <strong>HTML</strong> e <strong>CSS</strong> con <strong>Bootstrap</strong> e database NoSQL come
+    <strong>MongoDB</strong> e <strong>Redis</strong>, molto usati nello sviluppo web e blockchain.</p>
+  </section>
+  <section>
+    <h2>Progetti</h2>
+    <div class="grid">
+    <article class="card">
+      <img src="assets/img/pizzeria.webp" alt="" loading="lazy">
+      <h3>Sito e gestionale per una pizzeria di Palermo</h3>
+      <p>Menù con allergeni, prenotazioni sui posti reali, recensioni e area di gestione, in Django.</p>
+    </article>
+    <article class="card">
+      <img src="assets/img/immagine1.webp" alt="" loading="lazy">
+      <h3>Bot di reportistica sulle criptovalute</h3>
+      <p><a id="download1" class="button" href="assets/pdf/progettoreportistica.pdf">Presentazione (PDF)</a>
+         <a href="https://github.com/GiuseppeGiuliani19/my-first-bot-about-crypto">Codice</a></p>
+    </article>
+    <article class="card">
+      <img src="assets/img/immagine2.webp" alt="" loading="lazy">
+      <h3>Un blog con prova su blockchain</h3>
+      <p><a id="download2" class="button" href="assets/pdf/progettoblog.pdf">Presentazione (PDF)</a>
+         <a href="https://github.com/GiuseppeGiuliani19/first-blog">Codice</a></p>
+    </article>
+    <article class="card">
+      <img src="assets/img/immagin3.webp" alt="" loading="lazy">
+      <h3>Micro-exchange di criptovalute</h3>
+      <p><a id="download3" class="button" href="assets/pdf/progettoexchange.pdf">Presentazione (PDF)</a>
+         <a href="https://github.com/GiuseppeGiuliani19/my-exchange-app">Codice</a></p>
+    </article>
+    </div>
+  </section>
+  <section>
+    <h2>Altri progetti</h2>
+    <div class="grid">
+    <article class="card text"><h3>Dynamic Display System</h3><p>Pannello Spring Boot per gestire impianti pubblicitari a LED: palinsesti e report.</p><p><a href="https://github.com/GiuseppeGiuliani19/Dynamic-Display-System" aria-label="Codice di Dynamic Display System">Codice</a></p></article>
+    <article class="card text"><h3>Schermi e monitoraggio</h3><p>Servlet Java che mostrano i palinsesti e disegnano la mappa degli impianti.</p><p><a href="https://github.com/GiuseppeGiuliani19/JavaEE" aria-label="Codice di Schermi e monitoraggio">Codice</a></p></article>
+    <article class="card text"><h3>Robot pompiere</h3><p>Agente Unity con ML-Agents che cerca e spegne gli incendi evitando gli ostacoli.</p><p><a href="https://github.com/GiuseppeGiuliani19/Progetto-Robot-Pompiere" aria-label="Codice di Robot pompiere">Codice</a></p></article>
+    <article class="card text"><h3>Robot pompiere in Jason</h3><p>La stessa idea con agenti BDI: Alice spegne, Bob segnala i fuochi.</p><p><a href="https://github.com/GiuseppeGiuliani19/RobotpompiereJason" aria-label="Codice di Robot pompiere in Jason">Codice</a></p></article>
+    <article class="card text"><h3>Rilevatore di pedoni</h3><p>Riconoscimento di pedoni nelle immagini con HOG e SVM in OpenCV.</p><p><a href="https://github.com/GiuseppeGiuliani19/Pedestrian-detector" aria-label="Codice di Rilevatore di pedoni">Codice</a></p></article>
+    <article class="card text"><h3>Da video a 360° a vista</h3><p>Conversione da immagini equirettangolari a una vista prospettica navigabile.</p><p><a href="https://github.com/GiuseppeGiuliani19/-coordinate-transformation-from-equirectangular-to-spherical-space" aria-label="Codice di Da video a 360° a vista">Codice</a></p></article>
+    <article class="card text"><h3>Riconoscimento delle emozioni</h3><p>Classificazione delle emozioni nei testi con RoBERTa e PyTorch.</p><p><a href="https://github.com/GiuseppeGiuliani19/Emotion_Code" aria-label="Codice di Riconoscimento delle emozioni">Codice</a></p></article>
+    <article class="card text"><h3>Riconoscimento dell'ironia</h3><p>Classificazione dell'ironia nei testi con un modello Transformer.</p><p><a href="https://github.com/GiuseppeGiuliani19/Irony_code" aria-label="Codice di Riconoscimento dell'ironia">Codice</a></p></article>
+    <article class="card text"><h3>Gestionale bancario</h3><p>Applicazione desktop Java Swing con MySQL: depositi, prelievi e bonifici.</p><p><a href="https://github.com/GiuseppeGiuliani19/JavaProject" aria-label="Codice di Gestionale bancario">Codice</a></p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Linguaggi 🎓</h2>
+    <p class="center">Le tecnologie che ho usato per creare queste applicazioni:</p>
+    <div class="grid">
+    <article class="card text"><h3>Python</h3><p>Python è un linguaggio di programmazione di alto livello rispetto alla maggior parte degli altri linguaggi, orientato a oggetti, utilizzato nel campo dello sviluppo web e blockchain. Le caratteristiche più immediatamente riconoscibili di Python sono le variabili non tipizzate e l'uso dell'indentazione per la sintassi delle specifiche, al posto delle più comuni parentesi.</p></article>
+    <article class="card text"><h3>Django</h3><p>Django è un web framework con licenza open source per lo sviluppo di applicazioni web, scritto in linguaggio Python, seguendo il paradigma "Model-Template-View". L'orientamento che ha Django nella gestione dei siti di notizie è evidente dal suo design, poiché fornisce un certo numero di funzionalità che facilitano lo sviluppo rapido di applicazioni per la gestione di contenuti Web.</p></article>
+    <article class="card text"><h3>Solidity (in studio)</h3><p>Solidity è un linguaggio di programmazione orientato agli oggetti per la scrittura di contratti intelligenti. Viene utilizzato per implementare contratti intelligenti su varie piattaforme blockchain, in particolare Ethereum. Sono state supportate variabili membro complesse per i contratti, inclusi mapping e strutture arbitrariamente gerarchiche.</p></article>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://www.linkedin.com/in/giuseppe-giuliani-b1a2871b1/">LinkedIn</a>
+  <a href="https://github.com/GiuseppeGiuliani19">GitHub</a>
+  <a id="email" href="mailto:ggiuseppeg@icloud.com">ggiuseppeg@icloud.com</a>
+</footer>
 </body>
 </html>
