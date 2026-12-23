@@ -17,6 +17,7 @@ h2,.center{text-align:center}
 .text{text-align:left}
 a{color:var(--accent)}
 .button{display:inline-block;background:var(--accent);color:var(--on);padding:8px 16px;border-radius:8px;text-decoration:none;margin-right:10px}
+.insieme{display:inline-flex;gap:14px}
 footer{border-top:1px solid var(--line);margin-top:48px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.card:hover{transition:none;transform:none}}
