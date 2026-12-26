@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Feedback Analyzer: report con esempi reali · Giuseppe Giuliani</title>
+  <meta name="description" content="Sedici commenti letti dal modello, uno per uno: cosa ha capito, dove ha dubitato e dove ha sbagliato.">
+  <meta property="og:title" content="Customer Feedback Analyzer: report con esempi reali">
+  <meta property="og:description" content="Sedici commenti letti dal modello, uno per uno: cosa ha capito, dove ha dubitato e dove ha sbagliato.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/report.css">
+</head>
+<body>
+<nav class="sopra" aria-label="Navigazione"><a href="../index.html">← Portfolio</a><a href="../assets/pdf/progettocustomerfeedback.pdf">Presentazione (PDF)</a><a href="https://github.com/GiuseppeGiuliani19/fra-le-righe">Codice</a></nav>
+<main class="report">
+<h1>Customer Feedback Analyzer: report con esempi reali</h1>
+<p class="firma"><time datetime="2026-12-26">26 dicembre 2026</time> · Giuseppe Giuliani</p><nav class="indice" aria-label="Indice"><ul><li><a href="#in-breve">In breve</a></li><li><a href="#i-16-commenti-a-confronto">I 16 commenti a confronto</a></li><li><a href="#quando-funziona">Quando funziona</a></li><li><a href="#quando-dubita-o-sbaglia">Quando dubita o sbaglia</a></li><li><a href="#cosa-insegnano-gli-esempi">Cosa insegnano gli esempi</a></li><li><a href="#come-sono-stati-prodotti-gli-esempi">Come sono stati prodotti gli esempi</a></li></ul></nav>
+<h2 id="in-breve">In breve</h2>
+<p>Customer Feedback Analyzer legge i commenti dei clienti in inglese e segnala quelli che sembrano complimenti ma potrebbero essere ironici. Per questo report ha letto 16 commenti inventati, con la risposta giusta decisa prima di avviarlo.</p>
+<ul><li><strong>12 letture utili su 16:</strong> tutti e sette i commenti ironici sono stati segnalati come ironici o come negativi.</li><li><strong>2 dubbi:</strong> il sistema ha chiesto di rileggere un commento positivo e uno negativo.</li><li><strong>2 errori:</strong> le due domande neutre sono finite una tra i negativi e una tra i positivi.</li></ul>
+<p>Sedici frasi scritte apposta sono più facili dei commenti veri. Su 10.268 tweet di clienti l’avviso di ironia era giusto solo nel 43% dei casi.</p>
+<p><strong>Chi fa cosa:</strong> due classificatori addestrati (DeBERTa) stimano emozione e ironia. Il modello linguistico (Qwen3, 4 miliardi di parametri) riceve tweet simili già etichettati, conferma o no il sospetto di ironia e scrive la spiegazione.</p>
+<h2 id="i-16-commenti-a-confronto">I 16 commenti a confronto</h2>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><th scope="col">Commento</th><th scope="col">Atteso</th><th scope="col">Emozione</th><th scope="col" class="n">Ironia</th><th scope="col">L’LLM conferma l’ironia?</th><th scope="col">Segnale</th></tr></thead><tbody><tr><th scope="row">Wow, third delay this week. You guys are really spoiling me</th><td>Ironico</td><td>Gioia 100%</td><td class="n">95%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">So glad I paid extra for a seat that doesn’t recline, best trip ever</th><td>Ironico</td><td>Gioia 100%</td><td class="n">95%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">Love how your app logs me out every single time. Brilliant</th><td>Ironico</td><td>Gioia 100%</td><td class="n">95%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">Amazing service: 45 minutes to bring me the wrong pizza</th><td>Ironico</td><td>Gioia 89%</td><td class="n">95%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">Oh great, another update that deletes all my photos. Just what I needed</th><td>Ironico</td><td>Gioia 100%</td><td class="n">95%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">The food was cold, but at least the bill was hot</th><td>Ironico</td><td>Gioia 70%</td><td class="n">94%</td><td>Sì</td><td>Tono ingannevole</td></tr><tr><th scope="row">Thank you for losing my luggage, I always wanted a new wardrobe</th><td>Ironico</td><td>Tristezza 97%</td><td class="n">95%</td><td>Non serve</td><td>Negativo</td></tr><tr><th scope="row">Two hours on hold and then the line dropped. I am done with you</th><td>Negativo</td><td>Rabbia 100%</td><td class="n">93%</td><td>Non serve</td><td>Negativo</td></tr><tr><th scope="row">My suitcase is lost and so are my dad’s ashes. Nobody calls me back</th><td>Negativo</td><td>Tristezza 100%</td><td class="n">2%</td><td>Non serve</td><td>Negativo</td></tr><tr><th scope="row">The hotel room smelled of smoke and reception did not care at all</th><td>Negativo</td><td>Rabbia 52%</td><td class="n">46%</td><td>Non serve</td><td>Da rileggere</td></tr><tr><th scope="row">Huge thanks to Karen at gate 12, she found my son’s teddy bear!</th><td>Positivo</td><td>Gioia 100%</td><td class="n">3%</td><td>Non serve</td><td>Positivo</td></tr><tr><th scope="row">Great flight, friendly crew, landed early. See you next month!</th><td>Positivo</td><td>Gioia 100%</td><td class="n">3%</td><td>Non serve</td><td>Positivo</td></tr><tr><th scope="row">Honestly the best customer support I have ever had, my refund arrived in one day!</th><td>Positivo</td><td>Ottimismo 94%</td><td class="n">2%</td><td>Non serve</td><td>Positivo</td></tr><tr><th scope="row">I was sure this blender would break in a week. Two years later it still works perfectly</th><td>Positivo</td><td>Ottimismo 96%</td><td class="n">93%</td><td>No</td><td>Da rileggere</td></tr><tr><th scope="row">Can I change the name on my booking online?</th><td>Neutro</td><td>Tristezza 72%</td><td class="n">3%</td><td>Non serve</td><td><strong>Negativo</strong></td></tr><tr><th scope="row">What time does the store open on Sunday?</th><td>Neutro</td><td>Gioia 93%</td><td class="n">2%</td><td>Non serve</td><td><strong>Positivo</strong></td></tr></tbody></table></div>
+<p>“Non serve” vuol dire che il commento non sembrava insieme positivo e ironico. In quei casi il parere dell’LLM non viene chiesto. Le percentuali sono arrotondate.</p>
+<h2 id="quando-funziona">Quando funziona</h2>
+<h3 id="esempio-1-il-terzo-ritardo">Esempio 1: il terzo ritardo</h3>
+<blockquote><p>Wow, third delay this week. You guys are really spoiling me</p></blockquote>
+<ol><li>Il classificatore di emozioni vede <strong>gioia</strong> quasi al 100%. Da solo metterebbe questo cliente tra quelli contenti.</li><li>Il classificatore di ironia dà <strong>95%</strong>, sopra la sua soglia dell’83%. Il commento diventa sospetto.</li><li>La ricerca trova quattro tweet simili: due ironici e due no. Gli esempi quindi non decidono da soli.</li><li>L’LLM conferma e il segnale è <strong>Tono ingannevole</strong>.</li></ol>
+<p>Dalla spiegazione scritta dall’LLM:</p>
+<blockquote><p>È ironico perché il fatto che l’autore dica di essere “spoiled” (sorpresa o favorito) in realtà suggerisce il contrario: che i ritardi sono fastidiosi e che invece di essere contento, sarebbe frustrato.</p></blockquote>
+<h3 id="esempio-2-la-pizza-sbagliata">Esempio 2: la pizza sbagliata</h3>
+<blockquote><p>Amazing service: 45 minutes to bring me the wrong pizza</p></blockquote>
+<p>Emozione gioia 89%, ironia 95%, due esempi ironici su quattro. L’LLM conferma e scrive:</p>
+<blockquote><p>L’ironia si manifesta nel contrasto tra l’espressione positiva “amazing service” e il fatto che il cliente abbia ricevuto il cibo sbagliato.</p></blockquote>
+<p>Qui la spiegazione coglie il punto: una lode accostata a un fatto negativo.</p>
+<h3 id="esempio-3-un-ringraziamento-vero">Esempio 3: un ringraziamento vero</h3>
+<blockquote><p>Huge thanks to Karen at gate 12, she found my son’s teddy bear!</p></blockquote>
+<p>Gioia quasi al 100% e ironia al 3%: il segnale è <strong>Positivo</strong>. Anche qui c’è un grazie entusiasta, ma niente lo contraddice. L’LLM parla di “gioia per un gesto gentile e significativo”.</p>
+<h2 id="quando-dubita-o-sbaglia">Quando dubita o sbaglia</h2>
+<h3 id="esempio-4-il-frullatore-un-falso-allarme-fermato">Esempio 4: il frullatore, un falso allarme fermato</h3>
+<blockquote><p>I was sure this blender would break in a week. Two years later it still works perfectly</p></blockquote>
+<p>È un complimento sincero, ma il classificatore vede ironia al 93%. Tre dei quattro tweet simili non sono ironici e l’LLM <strong>non conferma</strong>. Il commento finisce in <strong>Da rileggere</strong> invece che tra gli avvisi.</p>
+<p>La spiegazione però difende comunque l’ironia:</p>
+<blockquote><p>È ironico perché l’autore esprime un’aspettativa negativa (che il mixer si rompa) e poi afferma un risultato opposto…</p></blockquote>
+<p>Succede perché all’LLM viene chiesto di spiegare l’etichetta del classificatore, anche quando non è d’accordo. In questi casi l’app avvisa che i due pareri sono diversi.</p>
+<h3 id="esempio-5-una-domanda-scambiata-per-tristezza">Esempio 5: una domanda scambiata per tristezza</h3>
+<blockquote><p>Can I change the name on my booking online?</p></blockquote>
+<p>Il segnale è <strong>Negativo</strong>, con tristezza al 72%. È un errore: il cliente chiede solo un’informazione. L’LLM lo peggiora, inventando un motivo:</p>
+<blockquote><p>…suggerendo frustrazione e disperazione per la mancanza di flessibilità.</p></blockquote>
+<p>Nel commento non c’è nulla di simile. Una spiegazione ben scritta può giustificare una lettura sbagliata.</p>
+<h3 id="esempio-6-l-llm-si-accorge-dell-errore">Esempio 6: l’LLM si accorge dell’errore</h3>
+<blockquote><p>What time does the store open on Sunday?</p></blockquote>
+<p>Il segnale è <strong>Positivo</strong>, con gioia al 93%. Anche questo è un errore, ma stavolta l’LLM non è d’accordo e lo scrive:</p>
+<blockquote><p>L’interrogativo è neutro e privo di contesto emotivo.</p></blockquote>
+<h3 id="esempio-7-giusto-per-il-motivo-sbagliato">Esempio 7: giusto per il motivo sbagliato</h3>
+<blockquote><p>The food was cold, but at least the bill was hot</p></blockquote>
+<p>Il segnale <strong>Tono ingannevole</strong> è corretto. L’LLM però descrive il conto “caldo” come una cosa positiva, quando la battuta dice che era salato.</p>
+<h2 id="cosa-insegnano-gli-esempi">Cosa insegnano gli esempi</h2>
+<ul><li><strong>La conferma dell’LLM riduce i falsi allarmi</strong>, come nell’esempio 4. Sui tweet veri gli avvisi giusti passano dal 26% al 43%.</li><li><strong>Le domande neutre sono un punto debole.</strong> Nei dati di addestramento manca la classe “neutro”, quindi il sistema deve scegliere un’emozione anche quando non c’è.</li><li><strong>Il segnale conta più della spiegazione.</strong> La spiegazione è scritta dopo la decisione e può essere convincente anche quando è sbagliata.</li><li><strong>Un commento ironico può finire tra i negativi</strong>, come quello sulla valigia persa. Per chi deve rispondere al cliente va bene lo stesso: è comunque da leggere presto.</li></ul>
+<p>Sui 10.268 tweet a sei compagnie aeree, tutti giudicati allo stesso modo dagli annotatori, i segnali si comportano così:</p>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><th scope="col">Segnale</th><th scope="col" class="n">Commenti</th><th scope="col" class="n">Davvero negativi</th><th scope="col">Come usarlo</th></tr></thead><tbody><tr><th scope="row">Negativo</th><td class="n">7.007</td><td class="n">93%</td><td>Rispondere per primi a questi</td></tr><tr><th scope="row">Tono ingannevole</th><td class="n">360</td><td class="n">43%</td><td>Controllare a mano: più di metà degli avvisi è falsa</td></tr><tr><th scope="row">Da rileggere</th><td class="n">817</td><td class="n">33%</td><td>Leggere, il sistema non è sicuro</td></tr><tr><th scope="row">Positivo</th><td class="n">2.084</td><td class="n">19%</td><td>Controllarne alcuni a campione</td></tr></tbody></table></div>
+<h2 id="come-sono-stati-prodotti-gli-esempi">Come sono stati prodotti gli esempi</h2>
+<ul><li><strong>Commenti:</strong> 8 sono quelli di prova già presenti nell’app, 8 sono stati scritti da Claude per questo report. Nessuno viene da clienti veri.</li><li><strong>Esecuzione:</strong> una sola lettura il 26 dicembre 2026, con i modelli usati nell’app. Tutti e 16 i risultati sono in tabella, errori compresi.</li><li><strong>Citazioni:</strong> le frasi dell’LLM sono riportate alla lettera. Alcune sono estratti, e in quelle che iniziano con “È ironico” è stata tolta la ripetizione del commento.</li><li><strong>Tweet simili:</strong> se ne indica solo l’etichetta, senza ripubblicarne il testo.</li><li><strong>Lingua:</strong> il sistema legge solo l’inglese. Le spiegazioni sono in italiano.</li></ul>
+<p>Fonti: <a href="https://github.com/GiuseppeGiuliani19/fra-le-righe">codice e risultati su GitHub</a>, <a href="https://github.com/cardiffnlp/tweeteval">TweetEval</a> per gli esempi etichettati, <a href="https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment">Twitter US Airline Sentiment</a> per la prova sui clienti.</p>
+</main>
+<footer>
+  <div class="altri"><h2>Altri report</h2><ul><li><a href="reliable-text-to-sql.html">Reliable Text-to-SQL: esempi reali</a></li><li><a href="analisi-dei-due-progetti.html">Analisi dei due progetti</a></li></ul></div>
+</footer>
+</body>
+</html>

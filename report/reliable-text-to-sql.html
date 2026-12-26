@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reliable Text-to-SQL: report con esempi reali · Giuseppe Giuliani</title>
+  <meta name="description" content="Cinque domande reali, con la query scritta dal modello, la fiducia e la risposta corretta.">
+  <meta property="og:title" content="Reliable Text-to-SQL: report con esempi reali">
+  <meta property="og:description" content="Cinque domande reali, con la query scritta dal modello, la fiducia e la risposta corretta.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/report.css">
+</head>
+<body>
+<nav class="sopra" aria-label="Navigazione"><a href="../index.html">← Portfolio</a><a href="../assets/pdf/progettotexttosql.pdf">Presentazione (PDF)</a><a href="https://github.com/GiuseppeGiuliani19/non-lo-so">Codice</a></nav>
+<main class="report">
+<h1>Reliable Text-to-SQL: report con esempi reali</h1>
+<p class="firma"><time datetime="2026-12-26">26 dicembre 2026</time> · Giuseppe Giuliani</p><nav class="indice" aria-label="Indice"><ul><li><a href="#in-breve">In breve</a></li><li><a href="#esempio-1-risponde-e-ha-ragione">Esempio 1: risponde e ha ragione</a></li><li><a href="#esempio-2-tace-ed-evita-un-errore">Esempio 2: tace ed evita un errore</a></li><li><a href="#esempio-3-tace-ma-avrebbe-avuto-ragione">Esempio 3: tace ma avrebbe avuto ragione</a></li><li><a href="#esempio-4-risponde-e-sbaglia">Esempio 4: risponde e sbaglia</a></li><li><a href="#esempio-5-l-errore-e-nella-soluzione-non-nel-modello">Esempio 5: l’errore è nella soluzione, non nel modello</a></li><li><a href="#cosa-insegnano-gli-esempi">Cosa insegnano gli esempi</a></li><li><a href="#come-sono-stati-scelti-gli-esempi">Come sono stati scelti gli esempi</a></li></ul></nav>
+<h2 id="in-breve">In breve</h2>
+<p>Reliable Text-to-SQL traduce una domanda in una query SQL e risponde solo se è abbastanza sicuro. Il modello linguistico (Qwen3, 4 miliardi di parametri) scrive nove query per ogni domanda. Il sistema confronta i risultati, calcola una fiducia da 0 a 100% e la confronta con una soglia.</p>
+<p>Gli esempi usano la soglia per un errore massimo del 15%: sotto l’85,5% di fiducia il sistema tace. Sulle 3.181 domande di prova succede questo:</p>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><td></td><th scope="col" class="n">La query era giusta</th><th scope="col" class="n">La query era sbagliata</th></tr></thead><tbody><tr><th scope="row">Risponde</th><td class="n">1.301 (esempio 1)</td><td class="n">141 (esempi 4 e 5)</td></tr><tr><th scope="row">Si astiene</th><td class="n">962 (esempio 3)</td><td class="n">777 (esempio 2)</td></tr></tbody></table></div>
+<p>Per chi fa la domanda il caso peggiore è rispondere con un errore, perché non se ne accorge.</p>
+<h2 id="esempio-1-risponde-e-ha-ragione">Esempio 1: risponde e ha ragione</h2>
+<p><strong>Domanda:</strong> “What are the names and ids of all sailors who do not have boat reservations?” Cioè: quali marinai non hanno prenotato barche? Il database contiene marinai, barche e prenotazioni.</p>
+<p><strong>Query scritta dal modello:</strong></p>
+<pre tabindex="0"><code>SELECT s.name, s.sid
+FROM Sailors s
+WHERE s.sid NOT IN (SELECT r.sid FROM Reserves r)</code></pre>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><th scope="col">Passaggio</th><th scope="col">Cosa è successo</th></tr></thead><tbody><tr><th scope="row">Voto</th><td>9 tentativi su 9 d’accordo</td></tr><tr><th scope="row">Fiducia</th><td>88,8%, sopra la soglia</td></tr><tr><th scope="row">Decisione</th><td>Risponde: Ken, numero 3</td></tr><tr><th scope="row">Risposta corretta</th><td>Ken, numero 3</td></tr></tbody></table></div>
+<p>Il modello ha capito che “non avere prenotazioni” significa essere assente da un’altra tabella. La query di riferimento segue una strada diversa (<code>EXCEPT</code>), ma il risultato coincide anche sulle 20 versioni alterate del database.</p>
+<h2 id="esempio-2-tace-ed-evita-un-errore">Esempio 2: tace ed evita un errore</h2>
+<p><strong>Domanda:</strong> “Find the average and maximum age for each type of pet.” Cioè: età media e massima per ogni tipo di animale. Il database contiene studenti e i loro animali.</p>
+<p><strong>Query più votata:</strong></p>
+<pre tabindex="0"><code>SELECT AVG(s.Age) AS average_age, MAX(s.Age) AS maximum_age, p.PetType
+FROM Student s
+JOIN Has_Pet h ON s.StuID = h.StuID
+JOIN Pets p ON h.PetID = p.PetID
+GROUP BY p.PetType</code></pre>
+<p>La query funziona, ma calcola l’età degli <strong>studenti</strong>, non degli animali. La colonna giusta era <code>pet_age</code>.</p>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><th scope="col">Animale</th><th scope="col" class="n">Media e massimo secondo il modello</th><th scope="col" class="n">Media e massimo corretti</th></tr></thead><tbody><tr><th scope="row">Gatto</th><td class="n">18 e 18 anni</td><td class="n">3 e 3 anni</td></tr><tr><th scope="row">Cane</th><td class="n">19 e 19 anni</td><td class="n">1,5 e 2 anni</td></tr></tbody></table></div>
+<p>I tentativi si dividono 7 a 2 e la fiducia si ferma al 30,6%. Il sistema si astiene. Pesano soprattutto il disaccordo tra i tentativi e la forma della query, che unisce tre tabelle.</p>
+<p>Senza questo filtro l’utente avrebbe letto numeri sbagliati in una tabella dall’aspetto normale.</p>
+<h2 id="esempio-3-tace-ma-avrebbe-avuto-ragione">Esempio 3: tace ma avrebbe avuto ragione</h2>
+<p><strong>Domanda:</strong> “Find the major and age of students who do not have a cat pet.” Cioè: corso di studi ed età degli studenti senza gatto. Il database è lo stesso dell’esempio 2.</p>
+<p><strong>Query più votata, giusta:</strong></p>
+<pre tabindex="0"><code>SELECT s.Major, s.Age
+FROM Student s
+WHERE s.StuID NOT IN (
+  SELECT hp.StuID
+  FROM Has_Pet hp
+  JOIN Pets p ON hp.PetID = p.PetID
+  WHERE p.PetType = 'cat'
+)</code></pre>
+<p>Questa query ottiene 6 voti e trova i 33 studenti corretti. Gli altri tre tentativi danno tre risultati diversi. Uno, per esempio, usa <code>p.PetType != 'cat'</code> e perde tutti gli studenti senza animali.</p>
+<p>La fiducia scende al 19,5% e il sistema tace. È il prezzo della prudenza: qui l’utente perde una risposta giusta.</p>
+<h2 id="esempio-4-risponde-e-sbaglia">Esempio 4: risponde e sbaglia</h2>
+<p><strong>Domanda:</strong> “Find the name of the publisher whose monthly profit is the highest or the lowest.” Cioè: gli editori con il profitto mensile più alto <strong>o</strong> più basso.</p>
+<p><strong>Query scritta dal modello:</strong></p>
+<pre tabindex="0"><code>SELECT Name
+FROM press
+ORDER BY Month_Profits_billion DESC
+LIMIT 1</code></pre>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><td></td><th scope="col">Risultato</th></tr></thead><tbody><tr><th scope="row">Risposta del sistema</th><td>Total</td></tr><tr><th scope="row">Risposta corretta</th><td>Total e Veolia Environnement</td></tr></tbody></table></div>
+<p>Il modello ha ignorato “o più basso”. Lo ha fatto in tutti e nove i tentativi, quindi il voto non segnala nulla. La query è anche corta e semplice, e la fiducia arriva al 92,3%.</p>
+<p>Quando il modello fraintende sempre allo stesso modo, l’accordo non aiuta: è il limite principale del metodo.</p>
+<h2 id="esempio-5-l-errore-e-nella-soluzione-non-nel-modello">Esempio 5: l’errore è nella soluzione, non nel modello</h2>
+<p><strong>Domanda:</strong> “What are the total enrollment of institutions in city Vancouver or Calgary?” Cioè: iscritti totali degli atenei di Vancouver o Calgary.</p>
+<div class="scorri" tabindex="0" role="region" aria-label="Tabella"><table><thead><tr><td></td><th scope="col">Condizione usata</th><th scope="col" class="n">Risultato</th></tr></thead><tbody><tr><th scope="row">Modello</th><td><code>city LIKE '%Vancouver%' OR city LIKE '%Calgary%'</code></td><td class="n">71.775 iscritti</td></tr><tr><th scope="row">Riferimento di Spider</th><td><code>city = "vancouver" or city = "calgary"</code></td><td class="n">Nessun valore</td></tr></tbody></table></div>
+<p>Il riferimento scrive le città in minuscolo, mentre nel database hanno l’iniziale maiuscola, e quindi non trova niente. La risposta del modello è sensata, ma nei risultati conta come errore.</p>
+<h2 id="cosa-insegnano-gli-esempi">Cosa insegnano gli esempi</h2>
+<figure class="grafico"><h3>Più il sistema è sicuro, più ha ragione</h3><p class="sub">Quota di query giuste per livello di fiducia. Con un errore massimo del 15% il sistema risponde dall’85,5% in su.</p><ul class="legenda"><li><i class="zero"></i>Si astiene</li><li><i class="bene"></i>Risponde</li></ul><ol class="gradini"><li><span>0–20%</span><div class="pista"><b class="zero" style="width:23%"></b></div><em>23%</em></li><li><span>20–40%</span><div class="pista"><b class="zero" style="width:30%"></b></div><em>30%</em></li><li><span>40–60%</span><div class="pista"><b class="zero" style="width:46%"></b></div><em>46%</em></li><li><span>60–80%</span><div class="pista"><b class="zero" style="width:61%"></b></div><em>61%</em></li><li><span>80–85,5%</span><div class="pista"><b class="zero" style="width:74%"></b></div><em>74%</em></li><li><span>85,5–90%</span><div class="pista"><b class="bene" style="width:85%"></b></div><em>85%</em></li><li><span>90–95%</span><div class="pista"><b class="bene" style="width:91%"></b></div><em>91%</em></li><li><span>95–100%</span><div class="pista"><b class="bene" style="width:97%"></b></div><em>97%</em></li></ol><figcaption>Fonte: app/data del progetto · 3.137 domande con almeno una query funzionante, su 3.181</figcaption></figure>
+<ul><li><strong>La fiducia è un indizio utile, non una certezza.</strong> Anche sopra la soglia resta qualche errore.</li><li><strong>Il disaccordo è un buon allarme.</strong> Quando i nove tentativi concordano, la query è giusta nel 79% dei casi; quando si dividono, nel 37%.</li><li><strong>L’accordo da solo non basta.</strong> Dei 141 errori dati come risposta, 128 avevano nove voti su nove, come l’esempio 4.</li><li><strong>Una parte degli errori potrebbe non esserlo.</strong> In un campione casuale di 22 delle 141 risposte segnate come sbagliate, in 5 il modello ha ragione ed è la query di riferimento a non rispondere alla domanda, come nell’esempio 5. In altre 3 le due query chiedono la stessa cosa e cambia solo quale risultato esce in caso di pareggio. L’errore vero potrebbe quindi essere più basso del 9,3% misurato.</li></ul>
+<p>L’ultimo punto è una lettura fatta da Claude, da confermare a mano. Non è stato controllato il caso opposto, cioè le risposte segnate come giuste per un riferimento sbagliato.</p>
+<h2 id="come-sono-stati-scelti-gli-esempi">Come sono stati scelti gli esempi</h2>
+<p>Le query, i voti, la fiducia e i risultati sono quelli salvati durante la prova principale, senza ritocchi: solo gli a capo sono stati aggiunti per leggerle meglio. Gli esempi sono stati scelti perché chiari, quindi mostrano come lavora il sistema ma non quanto spesso ha ragione. Per quello valgono i conteggi sulle 3.181 domande.</p>
+<ul><li><strong>Domande in inglese</strong> e database piccoli. Su quelli più complessi (BIRD) il modello sbaglia quasi sempre.</li><li><strong>L’errore del 9,3%</strong> è una media per database. Contando tutte le risposte insieme è il 9,8%, cioè 141 su 1.442.</li><li><strong>Il campione di 22</strong> è stato estratto a caso tra tutte le 141 risposte sbagliate. I 5 riferimenti che non rispondono sono test-651, validation-687, test-1840, validation-185 e test-1852. I 3 pareggi sono validation-284, test-338 e validation-311.</li></ul>
+<p>Tutte le domande si possono aprire nell’app, alla pagina “Una domanda”: esempi 2 e 3 in <code>pets_1</code>, 1 in <code>boat_1</code>, 4 in <code>book_press</code>, 5 in <code>institution_sports</code>.</p>
+<p>Fonti: <a href="https://github.com/GiuseppeGiuliani19/non-lo-so">codice e risultati su GitHub</a>. Domande e database vengono da <a href="https://yale-lily.github.io/spider">Spider</a>, con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.</p>
+</main>
+<footer>
+  <div class="altri"><h2>Altri report</h2><ul><li><a href="customer-feedback-analyzer.html">Customer Feedback Analyzer: esempi reali</a></li><li><a href="analisi-dei-due-progetti.html">Analisi dei due progetti</a></li></ul></div>
+</footer>
+</body>
+</html>
